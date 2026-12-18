@@ -6,6 +6,10 @@
 
   const overlay = document.createElement("div");
   overlay.className = "figure-lightbox";
+  overlay.inert = true;
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Enlarged figure");
   const placeholderImage =
     "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
   overlay.innerHTML = `
@@ -18,8 +22,11 @@
   const overlayImage = overlay.querySelector("img");
   const overlayCaption = overlay.querySelector("p");
   const closeButton = overlay.querySelector("button");
+  let opener = null;
 
   function openFigure(image) {
+    opener = image;
+    overlay.inert = false;
     const caption = image.closest("figure")?.querySelector("figcaption")?.textContent?.trim() || image.alt || "";
     overlayImage.src = image.currentSrc || image.src;
     overlayImage.alt = image.alt || caption;
@@ -30,8 +37,16 @@
 
   function closeFigure() {
     overlay.classList.remove("is-open");
+    overlay.inert = true;
     overlayImage.src = placeholderImage;
+    opener?.focus({ preventScroll: true });
+    opener = null;
   }
+
+  // The close button is the only interactive element in the viewer.
+  overlay.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") event.preventDefault();
+  });
 
   images.forEach((image) => {
     image.tabIndex = 0;

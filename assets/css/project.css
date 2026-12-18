@@ -74,7 +74,7 @@
   backdrop-filter: blur(8px);
 }
 .proj-section-nav-inner {
-  position: relative; /* offset parent for the active-link scroll in aegir.js */
+  position: relative; /* Offset parent for active-link scrolling. */
   display: flex;
   justify-content: center;
   gap: 26px;
@@ -83,6 +83,11 @@
   padding: 0 22px;
   overflow-x: auto;
   scrollbar-width: none;
+}
+.dynalit-page .proj-section-nav-inner {
+  justify-content: flex-start;
+  justify-content: safe center;
+  gap: 14px;
 }
 .proj-section-nav-inner::-webkit-scrollbar { display: none; }
 .proj-section-nav a {
@@ -395,6 +400,13 @@
   white-space: nowrap;
 }
 /* Table captions sit above the table, as in the paper. */
+.proj-main { counter-reset: paper-table; }
+.proj-table-caption::before {
+  counter-increment: paper-table;
+  content: "Table " counter(paper-table) ". ";
+  color: var(--ink);
+  font-weight: 600;
+}
 .proj-page .paper-shell .proj-table-caption {
   margin: 0 0 8px;
   color: var(--muted);
@@ -560,6 +572,7 @@
   .proj-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .proj-stats li:nth-child(4) { border-left: 0; }
   .proj-stats li:nth-child(n + 4) { border-top: 1px solid var(--line); }
+  .proj-split.is-table-heavy,
   .proj-split { grid-template-columns: minmax(0, 1fr); }
   .proj-ablation { grid-template-columns: minmax(0, 1fr); }
   .method-cards.is-two { grid-template-columns: minmax(0, 1fr); }

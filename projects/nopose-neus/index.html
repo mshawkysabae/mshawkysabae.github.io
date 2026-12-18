@@ -7,20 +7,20 @@
     <meta name="description" content="BA-NeuS jointly optimizes the camera parameters (poses and intrinsics), SDF network, and color network." />
     <meta name="author" content="Mohamed Shawky Sabae" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="canonical" href="https://darkgeekms.github.io/projects/nopose-neus/" />
+    <link rel="canonical" href="https://mshawkysabae.github.io/projects/nopose-neus/" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="NoPose-NeuS and BA-NeuS: Joint Optimization of Camera Parameters and Neural Implicit Surfaces" />
     <meta property="og:description" content="BA-NeuS jointly optimizes the camera parameters (poses and intrinsics), SDF network, and color network." />
-    <meta property="og:url" content="https://darkgeekms.github.io/projects/nopose-neus/" />
-    <meta property="og:image" content="https://darkgeekms.github.io/assets/images/thumbs/nopose-neus-og.jpg" />
+    <meta property="og:url" content="https://mshawkysabae.github.io/projects/nopose-neus/" />
+    <meta property="og:image" content="https://mshawkysabae.github.io/assets/images/thumbs/nopose-neus-og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="../../assets/css/site.css?v=20261127" />
-    <link rel="stylesheet" href="../../assets/css/project.css?v=20261201e" />
+    <link rel="stylesheet" href="../../assets/css/site.css?v=20261218-interests" />
+    <link rel="stylesheet" href="../../assets/css/project.css?v=20261218-mobile-tables" />
     <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
   </head>
   <body class="paper-page nopose-page proj-page">
@@ -47,7 +47,7 @@
               <div class="paper-links">
                 <a href="https://arxiv.org/abs/2312.15238" target="_blank" rel="noopener"><i class="far fa-file-pdf" aria-hidden="true"></i> NoPose-NeuS Paper</a>
                 <a href="https://link.springer.com/article/10.1007/s10055-026-01423-1" target="_blank" rel="noopener"><i class="far fa-file-alt" aria-hidden="true"></i> BA-NeuS Journal Paper</a>
-                <a href="https://github.com/DarkGeekMS/bundle-adjusting-neus" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
+                <a href="https://github.com/mshawkysabae/bundle-adjusting-neus" target="_blank" rel="noopener"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
                 <a href="#bibtex"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</a>
               </div>
             </header>
@@ -57,15 +57,19 @@
       <div class="proj-section-nav-inner">
         <a href="#abstract"><span>01</span>Abstract</a>
         <a href="#method"><span>02</span>Method</a>
-        <a href="#object-results"><span>03</span>Object-Level</a>
+        <a href="#object-results"><span>03</span>Results</a>
         <a href="#scene-results"><span>04</span>Indoor Scenes</a>
-        <a href="#ablation"><span>05</span>Ablation</a>
+        <a href="#ablation"><span>05</span>Ablation Study</a>
         <a href="#bibtex"><span>06</span>BibTeX</a>
       </div>
     </nav>
 
     <main class="paper-shell proj-main">
       <section id="abstract" class="reveal">
+        <p style="margin: 0 0 2rem">
+          <strong>NoPose-NeuS</strong> jointly optimizes camera poses, scene geometry, and appearance while keeping camera intrinsics fixed.
+          Our journal extension, <strong>BA-NeuS</strong>, also estimates the focal length and optical center and introduces a multi-view point cloud alignment loss to stabilize camera parameter estimation.
+        </p>
         <header class="proj-section-head">
           <span class="proj-eyebrow">01</span>
           <h2>Abstract</h2>
@@ -85,7 +89,7 @@
       <section id="method" class="reveal proj-band">
         <header class="proj-section-head">
           <span class="proj-eyebrow">02</span>
-          <h2>Proposed method</h2>
+          <h2>Method</h2>
         </header>
         <p>
           The goal is to reconstruct the 3D surfaces of a scene given a set of unposed multi-view RGB images.
@@ -95,7 +99,7 @@
         <div class="proj-panels" data-scene-tabs aria-label="Pipelines">
           <div class="proj-panel" data-scene="BA-NeuS">
                       <figure class="paper-figure pipeline-figure">
-                                  <img src="../../assets/images/projects/nopose-neus/pipelines/ba-neus-architecture.png" alt="BA-NeuS architecture diagram" />
+                                  <img decoding="async" loading="eager" fetchpriority="high" src="../../assets/images/projects/nopose-neus/pipelines/ba-neus-architecture.png" alt="BA-NeuS architecture diagram" />
                                   <figcaption>
                         <strong>Overview of the proposed method.</strong> We jointly optimize a camera network, which predicts multi-view camera parameters, with the SDF and color networks. The optimization process is constrained by photometric L1 loss, depth L1 loss, and point cloud Chamfer distance loss.
                       </figcaption>
@@ -103,7 +107,7 @@
                     </div>
           <div class="proj-panel" data-scene="NoPose-NeuS">
                       <figure class="paper-figure pipeline-figure">
-                                  <img src="../../assets/images/projects/nopose-neus/pipelines/nopose-neus-architecture.png" alt="NoPose-NeuS architecture diagram" />
+                                  <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/pipelines/nopose-neus-architecture.png" alt="NoPose-NeuS architecture diagram" />
                                   <figcaption>
                         <strong>NoPose-NeuS</strong> optimizes the camera poses with the geometry and color networks of NeuS on the DTU dataset.
                       </figcaption>
@@ -113,7 +117,7 @@
         <div class="method-cards proj-steps">
           <article>
             <span class="proj-step">1</span>
-            <h3>Camera parameters optimization</h3>
+            <h3>Camera Parameters Optimization</h3>
             <p>
               To relax the need for accurate camera parameters in NeuS, we optimize an MLP to predict per-view camera parameters.
               Unlike <strong>NoPose-NeuS</strong>, we optimize both camera poses and intrinsics.
@@ -121,14 +125,14 @@
           </article>
           <article>
             <span class="proj-step">2</span>
-            <h3>Monocular depth constraint</h3>
+            <h3>Monocular Depth Constraint</h3>
             <p>
               To constrain the learned geometry during optimization, we add an additional loss term to the NeuS objective function that compares the rendered depth against the monocular depth.
             </p>
           </article>
           <article>
             <span class="proj-step">3</span>
-            <h3>Point cloud alignment</h3>
+            <h3>Point Cloud Alignment</h3>
             <p>
               Optimizing the camera MLP with rendering losses (RGB and depth) may not provide sufficient constraints on the relative camera poses and camera scale.
               Therefore, we use an additional loss that directly constrains the camera parameters and relative poses.
@@ -143,15 +147,16 @@
       <section id="object-results" class="reveal">
         <header class="proj-section-head">
           <span class="proj-eyebrow">03</span>
-          <h2>Object-level datasets</h2>
+          <h2>Results</h2>
         </header>
+        <h3 class="proj-subhead">Object-Level Datasets</h3>
         <p>
           For object-level surface reconstruction, we compare our method with COLMAP, NeuS, MonoSDF (MLP), and <strong>NoPose-NeuS</strong> on DTU and BlendedMVS.
           <strong>BA-NeuS</strong> improves over the classical COLMAP baseline on average and gives a modest average improvement over <strong>NoPose-NeuS</strong>, which only considers optimizing camera poses.
           Moreover, our method performs comparably to NeuS and MonoSDF, both of which typically require accurate input camera parameters for optimization.
         </p>
         <div class="proj-table-card proj-breakout proj-dense">
-          <p class="proj-table-caption"><strong>Quantitative evaluation on the DTU dataset using the Chamfer distance (lower values are better).</strong> Results of the baselines are reported from the original papers. The best score for each scan is marked in bold, and the second-best score is underlined.</p>
+          <p class="proj-table-caption"><strong>Quantitative evaluation on the DTU dataset using the Chamfer distance (lower values are better).</strong> Results of the baselines are reported from the original papers. For each metric, the best value is bold and the second-best is underlined, including ties.</p>
           <div class="proj-table-scroll">
             <table class="proj-table">
               <thead>
@@ -161,15 +166,15 @@
                 <tr><th scope="row">COLMAP</th><td class="is-best">0.81</td><td>2.05</td><td class="is-second">0.73</td><td>1.22</td><td>1.79</td><td>1.58</td><td>1.02</td><td>3.05</td><td>1.40</td><td>2.05</td><td>1.00</td><td>1.32</td><td>0.49</td><td>0.78</td><td>1.17</td><td>1.36</td></tr>
                 <tr><th scope="row">NeuS</th><td>1.00</td><td class="is-best">1.37</td><td>0.93</td><td class="is-second">0.43</td><td>1.10</td><td>0.65</td><td class="is-best">0.57</td><td class="is-second">1.48</td><td class="is-best">1.09</td><td class="is-second">0.83</td><td>0.52</td><td class="is-second">1.20</td><td class="is-best">0.35</td><td class="is-best">0.49</td><td class="is-best">0.54</td><td class="is-best">0.84</td></tr>
                 <tr><th scope="row">MonoSDF</th><td class="is-second">0.83</td><td>1.61</td><td class="is-best">0.65</td><td>0.47</td><td class="is-best">0.92</td><td>0.87</td><td>0.87</td><td class="is-best">1.30</td><td>1.25</td><td class="is-best">0.68</td><td>0.65</td><td class="is-best">0.96</td><td>0.41</td><td>0.62</td><td class="is-second">0.58</td><td class="is-best">0.84</td></tr>
-                <tr><th scope="row">NoPose-NeuS</th><td>0.91</td><td>1.51</td><td>0.95</td><td>0.44</td><td>1.01</td><td class="is-second">0.63</td><td>0.79</td><td>1.53</td><td>1.22</td><td>0.88</td><td class="is-second">0.51</td><td>1.35</td><td class="is-second">0.39</td><td class="is-second">0.55</td><td>0.67</td><td>0.89</td></tr>
-                <tr class="is-ours"><th scope="row"><strong>BA-NeuS</strong></th><td>0.89</td><td class="is-second">1.50</td><td>0.93</td><td class="is-best">0.42</td><td class="is-second">0.95</td><td class="is-best">0.61</td><td class="is-second">0.77</td><td>1.54</td><td class="is-second">1.15</td><td>0.85</td><td class="is-best">0.47</td><td>1.30</td><td class="is-best">0.35</td><td>0.57</td><td>0.65</td><td class="is-second">0.86</td></tr>
+                <tr><th scope="row"><strong>NoPose-NeuS (ours)</strong></th><td>0.91</td><td>1.51</td><td>0.95</td><td>0.44</td><td>1.01</td><td class="is-second">0.63</td><td>0.79</td><td>1.53</td><td>1.22</td><td>0.88</td><td class="is-second">0.51</td><td>1.35</td><td class="is-second">0.39</td><td class="is-second">0.55</td><td>0.67</td><td>0.89</td></tr>
+                <tr class="is-ours"><th scope="row"><strong>BA-NeuS (ours)</strong></th><td>0.89</td><td class="is-second">1.50</td><td>0.93</td><td class="is-best">0.42</td><td class="is-second">0.95</td><td class="is-best">0.61</td><td class="is-second">0.77</td><td>1.54</td><td class="is-second">1.15</td><td>0.85</td><td class="is-best">0.47</td><td>1.30</td><td class="is-best">0.35</td><td>0.57</td><td>0.65</td><td class="is-second">0.86</td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <p class="proj-after-table">Overall, our method obtains slightly lower mean pose error than both baselines in this DTU evaluation.</p>
         <div class="proj-table-card proj-breakout proj-dense">
-          <p class="proj-table-caption"><strong>Quantitative evaluation of the estimated camera poses using relative pose error (lower values are better).</strong> We compare our estimated poses to those estimated by COLMAP and NoPose-NeuS in terms of relative rotation and translation errors. The rotation error (RPE<sub>r</sub>) is reported in degrees, and the translation error (RPE<sub>t</sub>) is scaled by 100. The best score for each scan is marked in bold, and the second-best score is underlined.</p>
+          <p class="proj-table-caption"><strong>Quantitative evaluation of the estimated camera poses using relative pose error (lower values are better).</strong> We compare our estimated poses to those estimated by COLMAP and NoPose-NeuS in terms of relative rotation and translation errors. The rotation error (RPE<sub>r</sub>) is reported in degrees, and the translation error (RPE<sub>t</sub>) is scaled by 100. For each metric, the best value is bold and the second-best is underlined, including ties.</p>
           <div class="proj-table-scroll">
             <table class="proj-table">
               <thead>
@@ -177,11 +182,11 @@
               </thead>
               <tbody>
                 <tr><th scope="row" class="proj-group-label">RPE<sub>r</sub></th><th scope="row">COLMAP</th><td class="is-second">0.52</td><td class="is-second">0.93</td><td class="is-best">0.62</td><td>0.71</td><td>0.72</td><td class="is-second">0.65</td><td class="is-best">0.61</td><td>0.89</td><td>0.66</td><td class="is-best">0.71</td><td>0.55</td><td class="is-best">0.64</td><td class="is-best">0.57</td><td>0.57</td><td>0.63</td><td>0.67</td></tr>
-                <tr><th scope="row" class="proj-group-label"></th><th scope="row">NoPose-NeuS</th><td>0.55</td><td class="is-best">0.89</td><td>0.69</td><td class="is-best">0.54</td><td class="is-second">0.66</td><td class="is-best">0.54</td><td class="is-second">0.62</td><td class="is-best">0.79</td><td class="is-second">0.57</td><td class="is-second">0.75</td><td class="is-best">0.48</td><td class="is-second">0.66</td><td class="is-second">0.60</td><td class="is-best">0.51</td><td class="is-second">0.58</td><td class="is-second">0.63</td></tr>
-                <tr class="is-ours"><th scope="row" class="proj-group-label"></th><th scope="row"><strong>BA-NeuS</strong></th><td class="is-best">0.50</td><td class="is-best">0.89</td><td class="is-second">0.66</td><td class="is-second">0.55</td><td class="is-best">0.65</td><td class="is-best">0.54</td><td>0.64</td><td class="is-second">0.80</td><td class="is-best">0.55</td><td class="is-second">0.75</td><td class="is-second">0.49</td><td class="is-best">0.64</td><td>0.61</td><td class="is-second">0.53</td><td class="is-best">0.55</td><td class="is-best">0.62</td></tr>
+                <tr><th scope="row" class="proj-group-label"></th><th scope="row"><strong>NoPose-NeuS (ours)</strong></th><td>0.55</td><td class="is-best">0.89</td><td>0.69</td><td class="is-best">0.54</td><td class="is-second">0.66</td><td class="is-best">0.54</td><td class="is-second">0.62</td><td class="is-best">0.79</td><td class="is-second">0.57</td><td class="is-second">0.75</td><td class="is-best">0.48</td><td class="is-second">0.66</td><td class="is-second">0.60</td><td class="is-best">0.51</td><td class="is-second">0.58</td><td class="is-second">0.63</td></tr>
+                <tr class="is-ours"><th scope="row" class="proj-group-label"></th><th scope="row"><strong>BA-NeuS (ours)</strong></th><td class="is-best">0.50</td><td class="is-best">0.89</td><td class="is-second">0.66</td><td class="is-second">0.55</td><td class="is-best">0.65</td><td class="is-best">0.54</td><td>0.64</td><td class="is-second">0.80</td><td class="is-best">0.55</td><td class="is-second">0.75</td><td class="is-second">0.49</td><td class="is-best">0.64</td><td>0.61</td><td class="is-second">0.53</td><td class="is-best">0.55</td><td class="is-best">0.62</td></tr>
                 <tr><th scope="row" class="proj-group-label">RPE<sub>t</sub></th><th scope="row">COLMAP</th><td class="is-best">0.95</td><td class="is-second">1.01</td><td>1.12</td><td>0.99</td><td>0.81</td><td class="is-second">0.93</td><td class="is-best">0.67</td><td>1.05</td><td class="is-best">1.15</td><td class="is-second">1.05</td><td>0.91</td><td>0.88</td><td class="is-best">0.91</td><td class="is-second">0.86</td><td>0.99</td><td>0.95</td></tr>
-                <tr><th scope="row" class="proj-group-label"></th><th scope="row">NoPose-NeuS</th><td>1.01</td><td>1.08</td><td class="is-second">0.91</td><td class="is-best">0.87</td><td class="is-second">0.76</td><td class="is-best">0.80</td><td>0.87</td><td class="is-best">1.02</td><td>1.19</td><td class="is-best">1.04</td><td class="is-second">0.79</td><td class="is-best">0.82</td><td>0.96</td><td class="is-best">0.85</td><td class="is-second">0.97</td><td class="is-second">0.93</td></tr>
-                <tr class="is-ours"><th scope="row" class="proj-group-label"></th><th scope="row"><strong>BA-NeuS</strong></th><td class="is-second">0.98</td><td class="is-best">0.99</td><td class="is-best">0.90</td><td class="is-second">0.88</td><td class="is-best">0.72</td><td class="is-best">0.80</td><td class="is-second">0.79</td><td class="is-second">1.03</td><td class="is-second">1.16</td><td class="is-second">1.05</td><td class="is-best">0.75</td><td class="is-second">0.83</td><td class="is-second">0.93</td><td class="is-second">0.86</td><td class="is-best">0.94</td><td class="is-best">0.90</td></tr>
+                <tr><th scope="row" class="proj-group-label"></th><th scope="row"><strong>NoPose-NeuS (ours)</strong></th><td>1.01</td><td>1.08</td><td class="is-second">0.91</td><td class="is-best">0.87</td><td class="is-second">0.76</td><td class="is-best">0.80</td><td>0.87</td><td class="is-best">1.02</td><td>1.19</td><td class="is-best">1.04</td><td class="is-second">0.79</td><td class="is-best">0.82</td><td>0.96</td><td class="is-best">0.85</td><td class="is-second">0.97</td><td class="is-second">0.93</td></tr>
+                <tr class="is-ours"><th scope="row" class="proj-group-label"></th><th scope="row"><strong>BA-NeuS (ours)</strong></th><td class="is-second">0.98</td><td class="is-best">0.99</td><td class="is-best">0.90</td><td class="is-second">0.88</td><td class="is-best">0.72</td><td class="is-best">0.80</td><td class="is-second">0.79</td><td class="is-second">1.03</td><td class="is-second">1.16</td><td class="is-second">1.05</td><td class="is-best">0.75</td><td class="is-second">0.83</td><td class="is-second">0.93</td><td class="is-second">0.86</td><td class="is-best">0.94</td><td class="is-best">0.90</td></tr>
               </tbody>
             </table>
           </div>
@@ -195,27 +200,27 @@
                         <h4>Scan 24</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/rgb.png" alt="DTU scan 24 reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/rgb.png" alt="DTU scan 24 reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/ba-neus.png" alt="DTU scan 24 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/ba-neus.png" alt="DTU scan 24 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/np-neus.png" alt="DTU scan 24 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/np-neus.png" alt="DTU scan 24 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/neus.png" alt="DTU scan 24 NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/neus.png" alt="DTU scan 24 NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/monosdf.png" alt="DTU scan 24 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/monosdf.png" alt="DTU scan 24 MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/colmap.png" alt="DTU scan 24 COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan24/colmap.png" alt="DTU scan 24 COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -225,27 +230,27 @@
                         <h4>Scan 37</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/rgb.png" alt="DTU scan 37 reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/rgb.png" alt="DTU scan 37 reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/ba-neus.png" alt="DTU scan 37 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/ba-neus.png" alt="DTU scan 37 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/np-neus.png" alt="DTU scan 37 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/np-neus.png" alt="DTU scan 37 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/neus.png" alt="DTU scan 37 NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/neus.png" alt="DTU scan 37 NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/monosdf.png" alt="DTU scan 37 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/monosdf.png" alt="DTU scan 37 MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/colmap.png" alt="DTU scan 37 COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan37/colmap.png" alt="DTU scan 37 COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -255,27 +260,27 @@
                         <h4>Scan 55</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/rgb.png" alt="DTU scan 55 reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/rgb.png" alt="DTU scan 55 reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/ba-neus.png" alt="DTU scan 55 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/ba-neus.png" alt="DTU scan 55 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/np-neus.png" alt="DTU scan 55 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/np-neus.png" alt="DTU scan 55 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/neus.png" alt="DTU scan 55 NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/neus.png" alt="DTU scan 55 NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/monosdf.png" alt="DTU scan 55 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/monosdf.png" alt="DTU scan 55 MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/colmap.png" alt="DTU scan 55 COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan55/colmap.png" alt="DTU scan 55 COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -285,27 +290,27 @@
                         <h4>Scan 65</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/rgb.png" alt="DTU scan 65 reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/rgb.png" alt="DTU scan 65 reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/ba-neus.png" alt="DTU scan 65 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/ba-neus.png" alt="DTU scan 65 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/np-neus.png" alt="DTU scan 65 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/np-neus.png" alt="DTU scan 65 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/neus.png" alt="DTU scan 65 NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/neus.png" alt="DTU scan 65 NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/monosdf.png" alt="DTU scan 65 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/monosdf.png" alt="DTU scan 65 MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/colmap.png" alt="DTU scan 65 COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan65/colmap.png" alt="DTU scan 65 COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -315,27 +320,27 @@
                         <h4>Scan 63</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/rgb.png" alt="DTU scan 63 reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/rgb.png" alt="DTU scan 63 reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/ba-neus.png" alt="DTU scan 63 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/ba-neus.png" alt="DTU scan 63 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/np-neus.png" alt="DTU scan 63 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/np-neus.png" alt="DTU scan 63 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/neus.png" alt="DTU scan 63 NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/neus.png" alt="DTU scan 63 NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/monosdf.png" alt="DTU scan 63 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/monosdf.png" alt="DTU scan 63 MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/colmap.png" alt="DTU scan 63 COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan63/colmap.png" alt="DTU scan 63 COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -345,27 +350,27 @@
                         <h4>Scan 106</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/rgb.png" alt="DTU scan 106 reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/rgb.png" alt="DTU scan 106 reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/ba-neus.png" alt="DTU scan 106 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/ba-neus.png" alt="DTU scan 106 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/np-neus.png" alt="DTU scan 106 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/np-neus.png" alt="DTU scan 106 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/neus.png" alt="DTU scan 106 NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/neus.png" alt="DTU scan 106 NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/monosdf.png" alt="DTU scan 106 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/monosdf.png" alt="DTU scan 106 MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/colmap.png" alt="DTU scan 106 COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan106/colmap.png" alt="DTU scan 106 COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -375,27 +380,27 @@
                         <h4>Scan 118</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/rgb.png" alt="DTU scan 118 reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/rgb.png" alt="DTU scan 118 reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/ba-neus.png" alt="DTU scan 118 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/ba-neus.png" alt="DTU scan 118 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/np-neus.png" alt="DTU scan 118 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/np-neus.png" alt="DTU scan 118 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/neus.png" alt="DTU scan 118 NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/neus.png" alt="DTU scan 118 NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/monosdf.png" alt="DTU scan 118 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/monosdf.png" alt="DTU scan 118 MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/colmap.png" alt="DTU scan 118 COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/dtu/scan118/colmap.png" alt="DTU scan 118 COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -414,27 +419,27 @@
                         <h4>Bear</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/rgb.png" alt="BlendedMVS bear reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/rgb.png" alt="BlendedMVS bear reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/ba-neus.png" alt="BlendedMVS bear BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/ba-neus.png" alt="BlendedMVS bear BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/nopose-neus.png" alt="BlendedMVS bear NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/nopose-neus.png" alt="BlendedMVS bear NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/neus.png" alt="BlendedMVS bear NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/neus.png" alt="BlendedMVS bear NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/monosdf.png" alt="BlendedMVS bear MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/monosdf.png" alt="BlendedMVS bear MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/colmap.png" alt="BlendedMVS bear COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/bear/colmap.png" alt="BlendedMVS bear COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -444,27 +449,27 @@
                         <h4>Clock</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/rgb.png" alt="BlendedMVS clock reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/rgb.png" alt="BlendedMVS clock reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/ba-neus.png" alt="BlendedMVS clock BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/ba-neus.png" alt="BlendedMVS clock BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/nopose-neus.png" alt="BlendedMVS clock NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/nopose-neus.png" alt="BlendedMVS clock NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/neus.png" alt="BlendedMVS clock NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/neus.png" alt="BlendedMVS clock NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/monosdf.png" alt="BlendedMVS clock MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/monosdf.png" alt="BlendedMVS clock MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/colmap.png" alt="BlendedMVS clock COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/clock/colmap.png" alt="BlendedMVS clock COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -474,27 +479,27 @@
                         <h4>Dog</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/rgb.png" alt="BlendedMVS dog reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/rgb.png" alt="BlendedMVS dog reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/ba-neus.png" alt="BlendedMVS dog BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/ba-neus.png" alt="BlendedMVS dog BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/nopose-neus.png" alt="BlendedMVS dog NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/nopose-neus.png" alt="BlendedMVS dog NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/neus.png" alt="BlendedMVS dog NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/neus.png" alt="BlendedMVS dog NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/monosdf.png" alt="BlendedMVS dog MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/monosdf.png" alt="BlendedMVS dog MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/colmap.png" alt="BlendedMVS dog COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/dog/colmap.png" alt="BlendedMVS dog COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -504,27 +509,27 @@
                         <h4>Man</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/rgb.png" alt="BlendedMVS man reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/rgb.png" alt="BlendedMVS man reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/ba-neus.png" alt="BlendedMVS man BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/ba-neus.png" alt="BlendedMVS man BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/nopose-neus.png" alt="BlendedMVS man NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/nopose-neus.png" alt="BlendedMVS man NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/neus.png" alt="BlendedMVS man NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/neus.png" alt="BlendedMVS man NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/monosdf.png" alt="BlendedMVS man MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/monosdf.png" alt="BlendedMVS man MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/colmap.png" alt="BlendedMVS man COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/man/colmap.png" alt="BlendedMVS man COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -534,27 +539,27 @@
                         <h4>Sculpture</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/rgb.png" alt="BlendedMVS sculpture reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/rgb.png" alt="BlendedMVS sculpture reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/ba-neus.png" alt="BlendedMVS sculpture BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/ba-neus.png" alt="BlendedMVS sculpture BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/nopose-neus.png" alt="BlendedMVS sculpture NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/nopose-neus.png" alt="BlendedMVS sculpture NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/neus.png" alt="BlendedMVS sculpture NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/neus.png" alt="BlendedMVS sculpture NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/monosdf.png" alt="BlendedMVS sculpture MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/monosdf.png" alt="BlendedMVS sculpture MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/colmap.png" alt="BlendedMVS sculpture COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/sculpture/colmap.png" alt="BlendedMVS sculpture COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -564,27 +569,27 @@
                         <h4>Stone</h4>
                         <div class="comparison-grid six-col">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/rgb.png" alt="BlendedMVS stone reference RGB" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/rgb.png" alt="BlendedMVS stone reference RGB" />
                             <figcaption>Reference Image</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/ba-neus.png" alt="BlendedMVS stone BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/ba-neus.png" alt="BlendedMVS stone BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/nopose-neus.png" alt="BlendedMVS stone NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong></figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/nopose-neus.png" alt="BlendedMVS stone NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/neus.png" alt="BlendedMVS stone NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/neus.png" alt="BlendedMVS stone NeuS result" />
                             <figcaption>NeuS</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/monosdf.png" alt="BlendedMVS stone MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/monosdf.png" alt="BlendedMVS stone MonoSDF result" />
                             <figcaption>MonoSDF</figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/colmap.png" alt="BlendedMVS stone COLMAP result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/bmvs/stone/colmap.png" alt="BlendedMVS stone COLMAP result" />
                             <figcaption>COLMAP</figcaption>
                           </figure>
                         </div>
@@ -599,7 +604,7 @@
       <section id="scene-results" class="reveal proj-band">
         <header class="proj-section-head">
           <span class="proj-eyebrow">04</span>
-          <h2>ScanNet dataset (indoor scenes)</h2>
+          <h2>ScanNet Dataset (Indoor Scenes)</h2>
         </header>
         <p>
           We further evaluate on indoor scenes from the ScanNet dataset to assess reconstruction quality without known accurate camera parameters.
@@ -612,16 +617,16 @@
                         <h4>Scan 3</h4>
                         <div class="comparison-grid three-col landscape-grid">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan3/ba-neus.png" alt="ScanNet scan 3 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan3/ba-neus.png" alt="ScanNet scan 3 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong><br />Chamfer <u>0.287</u></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan3/monosdf.png" alt="ScanNet scan 3 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan3/monosdf.png" alt="ScanNet scan 3 MonoSDF result" />
                             <figcaption>MonoSDF<br />Chamfer <strong>0.215</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan3/np-neus.png" alt="ScanNet scan 3 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong><br />Chamfer 0.411</figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan3/np-neus.png" alt="ScanNet scan 3 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong><br />Chamfer 0.411</figcaption>
                           </figure>
                         </div>
                       </article>
@@ -630,16 +635,16 @@
                         <h4>Scan 1</h4>
                         <div class="comparison-grid three-col landscape-grid">
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan1/ba-neus.png" alt="ScanNet scan 1 BA-NeuS result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan1/ba-neus.png" alt="ScanNet scan 1 BA-NeuS result" />
                             <figcaption><strong>BA-NeuS (ours)</strong><br />Chamfer <u>0.377</u></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan1/monosdf.png" alt="ScanNet scan 1 MonoSDF result" />
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan1/monosdf.png" alt="ScanNet scan 1 MonoSDF result" />
                             <figcaption>MonoSDF<br />Chamfer <strong>0.195</strong></figcaption>
                           </figure>
                           <figure>
-                            <img src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan1/np-neus.png" alt="ScanNet scan 1 NoPose-NeuS result" />
-                            <figcaption><strong>NoPose-NeuS</strong><br />Chamfer 0.591</figcaption>
+                            <img decoding="async" loading="lazy" src="../../assets/images/projects/nopose-neus/results/ba-neus/scannet/scan1/np-neus.png" alt="ScanNet scan 1 NoPose-NeuS result" />
+                            <figcaption><strong>NoPose-NeuS (ours)</strong><br />Chamfer 0.591</figcaption>
                           </figure>
                         </div>
                       </article>
@@ -653,9 +658,9 @@
       <section id="ablation" class="reveal">
         <header class="proj-section-head">
           <span class="proj-eyebrow">05</span>
-          <h2>Ablation study</h2>
+          <h2>Ablation Study</h2>
         </header>
-        <h3 class="proj-subhead">Effect of optimizing camera intrinsics</h3>
+        <h3 class="proj-subhead">Effect of Optimizing Camera Intrinsics</h3>
         <div class="proj-split is-table-heavy">
           <div>
             <p>
@@ -663,7 +668,7 @@
             </p>
           </div>
           <div class="proj-table-card is-compact">
-          <p class="proj-table-caption"><strong>Ablation isolating the effect of camera intrinsics optimization from pose optimization on the DTU dataset.</strong> Chamfer distance evaluates reconstructed geometry, and RPE evaluates estimated camera poses. The best score is marked in bold, and the second-best score is underlined.</p>
+          <p class="proj-table-caption"><strong>Ablation isolating the effect of camera intrinsics optimization from pose optimization on the DTU dataset.</strong> Chamfer distance evaluates reconstructed geometry, and RPE evaluates estimated camera poses. For each metric, the best value is bold and the second-best is underlined, including ties.</p>
           <div class="proj-table-scroll">
             <table class="proj-table">
               <thead>
@@ -671,25 +676,25 @@
               </thead>
               <tbody>
                 <tr><th scope="row">BA-NeuS (pose-only)</th><td>Yes</td><td>No</td><td class="is-best">0.84</td><td class="is-best">0.60</td><td class="is-best">0.88</td></tr>
-                <tr class="is-ours"><th scope="row">BA-NeuS (full)</th><td>Yes</td><td>Yes</td><td class="is-second">0.86</td><td class="is-second">0.62</td><td class="is-second">0.90</td></tr>
+                <tr class="is-ours"><th scope="row"><strong>Full BA-NeuS (ours)</strong></th><td>Yes</td><td>Yes</td><td class="is-second">0.86</td><td class="is-second">0.62</td><td class="is-second">0.90</td></tr>
               </tbody>
             </table>
           </div>
         </div>
         </div>
-        <h3 class="proj-subhead">Effect of depth and alignment components</h3>
+        <h3 class="proj-subhead">Effect of Depth and Alignment Components</h3>
         <p>
           Removing both the monocular depth loss and the point cloud alignment loss produces the largest degradation, while using depth without learnable undistortion performs worse than the full model but better than removing alignment.
         </p>
         <div class="proj-table-card">
-          <p class="proj-table-caption"><strong>Quantitative ablation of the depth and alignment components on the DTU dataset.</strong> Chamfer distance evaluates reconstructed geometry, and RPE evaluates estimated camera poses. The best score is marked in bold, and the second-best score is underlined.</p>
+          <p class="proj-table-caption"><strong>Quantitative ablation of the depth and alignment components on the DTU dataset.</strong> Chamfer distance evaluates reconstructed geometry, and RPE evaluates estimated camera poses. For each metric, the best value is bold and the second-best is underlined, including ties.</p>
           <div class="proj-table-scroll">
             <table class="proj-table">
               <thead>
                 <tr><th scope="col">Variant</th><th scope="col"><i>L</i><sub>depth</sub></th><th scope="col">Depth undist</th><th scope="col"><i>L</i><sub>pc</sub></th><th scope="col">Chamfer&thinsp;&darr;</th><th scope="col">RPE<sub>r</sub>&thinsp;&darr;</th><th scope="col">RPE<sub>t</sub>&thinsp;&darr;</th></tr>
               </thead>
               <tbody>
-                <tr class="is-ours"><th scope="row">Full BA-NeuS</th><td>Yes</td><td>Yes</td><td>Yes</td><td class="is-best">0.86</td><td class="is-best">0.62</td><td class="is-best">0.90</td></tr>
+                <tr class="is-ours"><th scope="row"><strong>Full BA-NeuS (ours)</strong></th><td>Yes</td><td>Yes</td><td>Yes</td><td class="is-best">0.86</td><td class="is-best">0.62</td><td class="is-best">0.90</td></tr>
                 <tr><th scope="row">Without depth</th><td>No</td><td>&ndash;</td><td>Yes</td><td>0.94</td><td>0.68</td><td class="is-second">0.95</td></tr>
                 <tr><th scope="row">Without alignment</th><td>Yes</td><td>Yes</td><td>No</td><td>1.02</td><td>0.71</td><td>1.04</td></tr>
                 <tr><th scope="row">Without depth and alignment</th><td>No</td><td>&ndash;</td><td>No</td><td>1.25</td><td>0.80</td><td>1.24</td></tr>
@@ -746,7 +751,7 @@ url={https://doi.org/10.1007/s10055-026-01423-1}
         &copy; 2026 Mohamed Shawky Sabae
       </div>
     </footer>
-    <script src="../../assets/js/project-pages.js?v=20260616-figure-pass" defer></script>
+    <script src="../../assets/js/project-pages.js?v=20261217-focus" defer></script>
     <script src="../../assets/js/project.js?v=20261127c" defer></script>
   </body>
 </html>

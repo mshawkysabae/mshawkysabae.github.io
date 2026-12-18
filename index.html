@@ -6,12 +6,12 @@
     <meta name="description" content="Personal website for Mohamed Shawky Sabae, PhD researcher in computer graphics and vision." />
     <meta name="author" content="Mohamed Shawky Sabae" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="canonical" href="https://darkgeekms.github.io/" />
+    <link rel="canonical" href="https://mshawkysabae.github.io/" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Mohamed Shawky Sabae" />
     <meta property="og:description" content="PhD researcher in computer graphics and vision at the University of T&uuml;bingen, working on inverse rendering and 3D/4D scene reconstruction." />
-    <meta property="og:url" content="https://darkgeekms.github.io/" />
-    <meta property="og:image" content="https://darkgeekms.github.io/assets/images/profile.jpg" />
+    <meta property="og:url" content="https://mshawkysabae.github.io/" />
+    <meta property="og:image" content="https://mshawkysabae.github.io/assets/images/profile.jpg" />
     <meta name="twitter:card" content="summary" />
 
     <link
@@ -24,21 +24,30 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="assets/css/site.css?v=20261127" />
+    <link rel="stylesheet" href="assets/css/site.css?v=20261218-interests" />
     <link rel="icon" type="image/svg+xml" href="assets/images/icon.svg" />
   </head>
   <body>
     <header class="hero">
       <div class="site-shell">
         <div class="hero-grid">
-          <div class="portrait-wrap">
-            <img
-              src="assets/images/profile.jpg?v=2"
-              width="1368"
-              height="1368"
-              class="user-image"
-              alt="Mohamed Shawky Sabae"
-            />
+          <div class="profile-column">
+            <div class="portrait-wrap">
+              <img
+                src="assets/images/profile.jpg?v=2"
+                width="1368"
+                height="1368"
+                class="user-image"
+                alt="Mohamed Shawky Sabae"
+              />
+            </div>
+            <div class="social-icons" aria-label="Social links">
+              <a href="https://www.linkedin.com/in/mohamed-shawky/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+              <a href="https://github.com/mshawkysabae" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://scholar.google.com/citations?user=OA_UwCIAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa fa-graduation-cap"></i></a>
+              <a href="mailto:mohamedshawky911@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+              <a href="https://drive.google.com/file/d/14RF6ShulNTbkdukhgxVNV7nulPFHx150/view?usp=sharing" target="_blank" rel="noopener" aria-label="CV"><i class="fab fa-google-drive"></i></a>
+            </div>
           </div>
 
           <div>
@@ -70,14 +79,6 @@
               <span>Illumination Estimation</span>
               <span>Generative Models</span>
             </div>
-
-            <div class="social-icons" aria-label="Social links">
-              <a href="https://www.linkedin.com/in/mohamed-shawky/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-              <a href="https://github.com/DarkGeekMS" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://scholar.google.com/citations?user=OA_UwCIAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa fa-graduation-cap"></i></a>
-              <a href="mailto:mohamedshawky911@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-              <a href="https://drive.google.com/file/d/1ri4CC5SvFHF1v71JaNIYT0GdQlfAdPkm/view?usp=sharing" target="_blank" rel="noopener" aria-label="CV"><i class="fab fa-google-drive"></i></a>
-            </div>
           </div>
         </div>
       </div>
@@ -86,13 +87,13 @@
     <main class="tabs-section">
       <div class="site-shell">
         <nav class="nav nav-pills" id="content-tabs" role="tablist" aria-label="Website sections">
-          <a class="nav-link active" id="publications-tab" data-toggle="pill" href="#publications" role="tab">Publications</a>
-          <a class="nav-link" id="experience-tab" data-toggle="pill" href="#experience" role="tab">Experience</a>
-          <a class="nav-link" id="education-tab" data-toggle="pill" href="#education" role="tab">Education</a>
+          <a class="nav-link active" id="publications-tab" data-toggle="pill" href="#publications" role="tab" aria-controls="publications" aria-selected="true" tabindex="0">Publications</a>
+          <a class="nav-link" id="experience-tab" data-toggle="pill" href="#experience" role="tab" aria-controls="experience" aria-selected="false" tabindex="-1">Experience</a>
+          <a class="nav-link" id="education-tab" data-toggle="pill" href="#education" role="tab" aria-controls="education" aria-selected="false" tabindex="-1">Education</a>
         </nav>
 
         <div class="tab-content">
-          <section class="tab-pane fade show active" id="publications" role="tabpanel" aria-labelledby="publications-tab">
+          <section class="tab-pane fade show active" id="publications" role="tabpanel" tabindex="0" aria-labelledby="publications-tab">
             <div class="section-intro sr-only">
               <div>
                 <h2>Publications</h2>
@@ -102,7 +103,7 @@
             <div class="publication-list">
               <article class="publication-item">
                 <figure class="pub-thumb">
-                  <img src="assets/images/thumbs/aegir.jpg?v=6" width="600" height="400" loading="lazy" alt="AEGIR preview" />
+                  <img src="assets/images/thumbs/aegir.jpg?v=6" width="600" height="400" loading="lazy" decoding="async" alt="AEGIR preview" />
                 </figure>
                 <div>
                   <h3 class="pub-title">AEGIR: Modeling Area Emitters for Indoor Inverse Rendering Using Gaussian Splatting</h3>
@@ -119,7 +120,7 @@
 
               <article class="publication-item">
                 <figure class="pub-thumb">
-                  <img src="assets/images/thumbs/ba-neus.jpg?v=6" width="600" height="400" loading="lazy" alt="BA-NeuS preview" />
+                  <img src="assets/images/thumbs/ba-neus.jpg?v=6" width="600" height="400" loading="lazy" decoding="async" alt="BA-NeuS preview" />
                 </figure>
                 <div>
                   <h3 class="pub-title">BA-NeuS: Joint Optimization of Neural Implicit Camera and Geometry Representations for Multiview 3D Reconstruction</h3>
@@ -131,13 +132,13 @@
                 <div class="action-row">
                   <a href="projects/nopose-neus/" class="btn-custom"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Page</a>
                   <a href="https://link.springer.com/article/10.1007/s10055-026-01423-1" target="_blank" rel="noopener" class="btn-custom"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                  <a href="https://github.com/DarkGeekMS/bundle-adjusting-neus" target="_blank" rel="noopener" class="btn-custom"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
+                  <a href="https://github.com/mshawkysabae/bundle-adjusting-neus" target="_blank" rel="noopener" class="btn-custom"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
                 </div>
               </article>
 
               <article class="publication-item">
                 <figure class="pub-thumb">
-                  <img src="assets/images/thumbs/nopose-neus.jpg?v=8" width="600" height="400" loading="lazy" alt="NoPose-NeuS preview" />
+                  <img src="assets/images/thumbs/nopose-neus.jpg?v=8" width="600" height="400" loading="lazy" decoding="async" alt="NoPose-NeuS preview" />
                 </figure>
                 <div>
                   <h3 class="pub-title">NoPose-NeuS: Jointly Optimizing Camera Poses with Neural Implicit Surfaces for Multi-view Reconstruction</h3>
@@ -149,13 +150,13 @@
                 <div class="action-row">
                   <a href="projects/nopose-neus/" class="btn-custom"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Page</a>
                   <a href="https://arxiv.org/abs/2312.15238" target="_blank" rel="noopener" class="btn-custom"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                  <a href="https://github.com/DarkGeekMS/bundle-adjusting-neus" target="_blank" rel="noopener" class="btn-custom"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
+                  <a href="https://github.com/mshawkysabae/bundle-adjusting-neus" target="_blank" rel="noopener" class="btn-custom"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
                 </div>
               </article>
 
               <article class="publication-item">
                 <figure class="pub-thumb">
-                  <img src="assets/images/thumbs/stylet2f.jpg" width="600" height="400" loading="lazy" alt="StyleT2F preview" />
+                  <img src="assets/images/thumbs/stylet2f.jpg" width="600" height="400" loading="lazy" decoding="async" alt="StyleT2F preview" />
                 </figure>
                 <div>
                   <h3 class="pub-title">StyleT2F: Generating Human Faces from Textual Description Using StyleGAN2</h3>
@@ -166,13 +167,13 @@
                 </div>
                 <div class="action-row">
                   <a href="https://arxiv.org/abs/2204.07924" target="_blank" rel="noopener" class="btn-custom"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                  <a href="https://github.com/DarkGeekMS/Retratista" target="_blank" rel="noopener" class="btn-custom"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
+                  <a href="https://github.com/mshawkysabae/Retratista" target="_blank" rel="noopener" class="btn-custom"><i class="fas fa-code" aria-hidden="true"></i> Code</a>
                 </div>
               </article>
 
               <article class="publication-item">
                 <figure class="pub-thumb">
-                  <img src="assets/images/thumbs/nsm.jpg" width="600" height="400" loading="lazy" alt="Neural Sensor Models preview" />
+                  <img src="assets/images/thumbs/nsm.jpg" width="600" height="400" loading="lazy" decoding="async" alt="Neural Sensor Models preview" />
                 </figure>
                 <div>
                   <h3 class="pub-title">Unsupervised Neural Sensor Models for Synthetic LiDAR Data Augmentation</h3>
@@ -188,7 +189,7 @@
             </div>
           </section>
 
-          <section class="tab-pane fade" id="experience" role="tabpanel" aria-labelledby="experience-tab">
+          <section class="tab-pane fade" id="experience" role="tabpanel" tabindex="0" aria-labelledby="experience-tab">
             <div class="section-intro sr-only">
               <div>
                 <h2>Experience</h2>
@@ -268,7 +269,7 @@
             </div>
           </section>
 
-          <section class="tab-pane fade" id="education" role="tabpanel" aria-labelledby="education-tab">
+          <section class="tab-pane fade" id="education" role="tabpanel" tabindex="0" aria-labelledby="education-tab">
             <div class="section-intro sr-only">
               <div>
                 <h2>Education</h2>
@@ -332,14 +333,16 @@
           }
 
           tabs.forEach(function (item) {
-            item.classList.remove('active');
+            var selected = item === tab;
+            item.classList.toggle('active', selected);
+            item.setAttribute('aria-selected', String(selected));
+            item.tabIndex = selected ? 0 : -1;
           });
 
           panes.forEach(function (pane) {
             pane.classList.remove('active', 'show');
           });
 
-          tab.classList.add('active');
           var pane = document.querySelector(hash);
           if (pane) {
             pane.classList.add('active', 'show');
@@ -350,7 +353,23 @@
           }
         }
 
-        tabs.forEach(function (tab) {
+        tabs.forEach(function (tab, index) {
+          tab.addEventListener('keydown', function (event) {
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            var next;
+            switch (event.key) {
+              case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+              case 'ArrowRight': next = (index + 1) % tabs.length; break;
+              case 'Home': next = 0; break;
+              case 'End': next = tabs.length - 1; break;
+              case ' ': next = index; break;
+              default: return;
+            }
+            event.preventDefault();
+            showTab(tabs[next].getAttribute('href'), true);
+            tabs[next].focus();
+          });
+
           tab.addEventListener('click', function (event) {
             event.preventDefault();
             showTab(tab.getAttribute('href'), true);

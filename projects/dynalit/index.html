@@ -4,25 +4,26 @@
     <meta charset="utf-8" />
     <script>document.documentElement.classList.add("js");</script>
     <title>DynaLIT | Mohamed Shawky Sabae</title>
+    <link rel="preload" as="image" href="../../assets/images/projects/dynalit/videos/dynalit-teaser-poster.jpg" fetchpriority="high" />
     <meta name="description" content="DynaLIT is a temporally causal feedforward model that jointly estimates materials, normals, and lighting from unposed monocular video, using shared recurrent memory to carry past context without future frames." />
     <meta name="author" content="Mohamed Shawky Sabae" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Unlisted while the paper is under review: keep search engines from indexing or following this page. Remove when it goes public. -->
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href="https://darkgeekms.github.io/projects/dynalit/" />
+    <link rel="canonical" href="https://mshawkysabae.github.io/projects/dynalit/" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="DynaLIT: Temporally Consistent Inverse Rendering of Dynamic Scenes under Changing Illumination" />
     <meta property="og:description" content="DynaLIT is a temporally causal feedforward model that jointly estimates materials, normals, and lighting from unposed monocular video, using shared recurrent memory to carry past context without future frames." />
-    <meta property="og:url" content="https://darkgeekms.github.io/projects/dynalit/" />
-    <meta property="og:image" content="https://darkgeekms.github.io/assets/images/projects/dynalit/paper/dynalit-teaser.jpg" />
+    <meta property="og:url" content="https://mshawkysabae.github.io/projects/dynalit/" />
+    <meta property="og:image" content="https://mshawkysabae.github.io/assets/images/projects/dynalit/paper/dynalit-teaser.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="../../assets/css/site.css?v=20261127" />
-    <link rel="stylesheet" href="../../assets/css/project.css?v=20261201e" />
+    <link rel="stylesheet" href="../../assets/css/site.css?v=20261218-interests" />
+    <link rel="stylesheet" href="../../assets/css/project.css?v=20261218-mobile-tables" />
     <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
   </head>
   <body class="paper-page dynalit-page proj-page">
@@ -33,7 +34,7 @@
       </nav>
 
       <header class="paper-header">
-        <h1><img class="dynalit-logo" src="../../assets/images/projects/dynalit/paper/dynalit-icon.svg" width="211" height="122" alt="" aria-hidden="true" /><strong>Dyna<span class="dynalit-lit">LIT</span></strong>: Temporally Consistent Inverse Rendering of Dynamic Scenes under Changing Illumination</h1>
+        <h1><img decoding="async" loading="eager" class="dynalit-logo" src="../../assets/images/projects/dynalit/paper/dynalit-icon.svg" width="211" height="122" alt="" aria-hidden="true" /><strong>Dyna<span class="dynalit-lit">LIT</span></strong>: Temporally Consistent Inverse Rendering of Dynamic Scenes under Changing Illumination</h1>
         <p class="paper-authors">
           <strong class="author-self">Mohamed Shawky Sabae</strong><sup class="affiliation-mark">1</sup>,
           <a class="author-link" href="https://graphics.cs.uni-tuebingen.de/team/person?name=Hendrik%20Lensch" target="_blank" rel="noopener">Hendrik Lensch</a><sup class="affiliation-mark">1</sup>
@@ -76,7 +77,7 @@
         <a href="#dataset"><span>03</span>DynaLIT-Bench</a>
         <a href="#results"><span>04</span>Results</a>
         <a href="#temporal"><span>05</span>Temporal Consistency</a>
-        <a href="#ablation"><span>06</span>Ablation</a>
+        <a href="#ablation"><span>06</span>Ablation Study</a>
         <a href="#applications"><span>07</span>Editing</a>
         <a href="#limitations"><span>08</span>Limitations</a>
         <a href="#bibtex"><span>09</span>BibTeX</a>
@@ -102,7 +103,7 @@
 
         <figure class="paper-figure wide-figure">
           <div class="proj-media">
-            <img src="../../assets/images/projects/dynalit/paper/dynalit-teaser.jpg" width="2400" height="786" alt="DynaLIT overview: feedforward inverse rendering, material consistency and lighting response over time, and applications" />
+            <img decoding="async" loading="eager" fetchpriority="high" src="../../assets/images/projects/dynalit/paper/dynalit-teaser.jpg" width="2400" height="786" alt="DynaLIT overview: feedforward inverse rendering, material consistency and lighting response over time, and applications" />
           </div>
           <figcaption>
             <strong>Temporally causal feedforward inverse rendering.</strong> DynaLIT combines features from current and past frames with shared recurrent memory to predict stable materials and responsive irradiance for dynamic scenes. Illumination replays and event-aware supervision encourage material consistency while allowing lighting changes. The decomposed scene enables material editing and light manipulation.
@@ -113,17 +114,17 @@
         <div class="proj-highlights">
           <article>
             <span class="proj-highlight-icon"><i class="fas fa-stream" aria-hidden="true"></i></span>
-            <h3>Temporally causal feedforward inverse rendering</h3>
+            <h3>Temporally Causal Feedforward Inverse Rendering</h3>
             <p>Joint estimation of materials, normals, and spatial lighting with recurrent context in one forward pass per frame under dynamic motion and illumination.</p>
           </article>
           <article>
             <span class="proj-highlight-icon"><i class="far fa-lightbulb" aria-hidden="true"></i></span>
-            <h3>Material stability and lighting response</h3>
+            <h3>Material Stability and Lighting Response</h3>
             <p>Complementary replay and event-aware supervision for material consistency and responsive lighting.</p>
           </article>
           <article>
             <span class="proj-highlight-icon"><i class="fas fa-database" aria-hidden="true"></i></span>
-            <h3>A benchmark for dynamic illumination inverse rendering</h3>
+            <h3>A Benchmark for Dynamic Illumination Inverse Rendering</h3>
             <p>DynaLIT-Bench provides 200 indoor scenes with independent motion and illumination, dense ground truth, synchronized views, and matched replays. It can serve as a benchmark for training and evaluating future methods under dynamic illumination.</p>
           </article>
         </div>
@@ -142,7 +143,7 @@
 
         <figure class="paper-figure wide-figure">
           <div class="proj-media">
-            <img src="../../assets/images/projects/dynalit/paper/dynalit-training-framework.jpg" width="2400" height="892" alt="DynaLIT training framework" />
+            <img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/paper/dynalit-training-framework.jpg" width="2400" height="892" alt="DynaLIT training framework" />
           </div>
           <figcaption>
             <strong>DynaLIT training framework.</strong> LoRA-adapted StreamVGGT features are fused by DPT, refined with temporal context, and decoded into intrinsic maps by five U-Net heads. The lighting head jointly predicts ambient radiance, incident direction and directional radiance. The RGB detail branch feeds all heads except normals. Intrinsic, rendering, illumination replay, temporal and cross-view losses supervise the decomposition and material-lighting separation.
@@ -199,17 +200,17 @@
         <div class="proj-highlights">
           <article>
             <span class="proj-highlight-icon"><i class="fas fa-clone" aria-hidden="true"></i></span>
-            <h3>Illumination replay invariance</h3>
+            <h3>Illumination Replay Invariance</h3>
             <p>Illumination replays render the same sequence under different emitter schedules while keeping geometry, object motion, and camera trajectories identical. This paired constraint encourages material estimates to remain consistent across lighting changes.</p>
           </article>
           <article>
             <span class="proj-highlight-icon"><i class="fas fa-history" aria-hidden="true"></i></span>
-            <h3>Temporal consistency</h3>
+            <h3>Temporal Consistency</h3>
             <p>Using ground truth optical flow, we compare consecutive predictions for the same surfaces. Material and world-space normal consistency applies even when emitters change. Lighting is constrained only between recorded emitter events, allowing lighting to respond at those events.</p>
           </article>
           <article>
             <span class="proj-highlight-icon"><i class="fas fa-video" aria-hidden="true"></i></span>
-            <h3>Cross-view consistency</h3>
+            <h3>Cross-View Consistency</h3>
             <p>Synchronized camera views observe the same surfaces from different viewpoints. Using ground truth depth and calibration, we reproject moving camera predictions into static camera views. This encourages consistent factors across viewpoints.</p>
           </article>
         </div>
@@ -226,7 +227,7 @@
           </div>
           <figure class="paper-figure">
             <div class="proj-media">
-              <img src="../../assets/images/projects/dynalit/paper/dynalit-inference.jpg" width="1400" height="1073" alt="DynaLIT streaming inference and applications" />
+              <img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/paper/dynalit-inference.jpg" width="1400" height="1073" alt="DynaLIT streaming inference and applications" />
             </div>
             <figcaption>
               <strong>Streaming inference and applications.</strong> Features from current and past frames feed recurrent refinement for consistent intrinsics, material editing and light manipulation. Pixel-wise lifting with separately predicted geometry supports 3D editing and novel views.
@@ -247,7 +248,7 @@
         <div class="method-cards proj-steps is-two">
           <article>
             <span class="proj-step"><i class="fas fa-cubes" aria-hidden="true"></i></span>
-            <h3>Procedural dynamic scenes</h3>
+            <h3>Procedural Dynamic Scenes</h3>
             <p>
               We extend Infinigen Indoors in Blender with rigid and articulated object motion and independently varying illumination.
               Four synchronized cameras, two static and two moving, capture 192 frames per scene at 512&times;512.
@@ -256,7 +257,7 @@
           </article>
           <article>
             <span class="proj-step"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
-            <h3>Ground truth, replays, and events</h3>
+            <h3>Ground Truth, Replays, and Events</h3>
             <p>
               Dense material, geometry, and light transport annotations supervise intrinsic maps and reconstruction.
               Illumination replays render identical scene geometry, object motion, and camera trajectories under different lighting schedules, providing matched frames whose material estimates should agree.
@@ -268,13 +269,13 @@
         <figure class="paper-figure wide-figure">
           <div data-scene-tabs aria-label="DynaLIT-Bench overview panels">
             <div data-scene="Room types">
-              <div class="proj-media"><img src="../../assets/images/projects/dynalit/results/bench-rooms.jpg" width="2085" height="1132" alt="DynaLIT-Bench room types and corpus summary" loading="lazy" /></div>
+              <div class="proj-media"><img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/results/bench-rooms.jpg" width="2085" height="1132" alt="DynaLIT-Bench room types and corpus summary" /></div>
             </div>
             <div data-scene="One scene over time">
-              <div class="proj-media"><img src="../../assets/images/projects/dynalit/results/bench-timeline.jpg" width="2351" height="710" alt="One DynaLIT-Bench scene over time aligned to emitter timelines" loading="lazy" /></div>
+              <div class="proj-media"><img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/results/bench-timeline.jpg" width="2351" height="710" alt="One DynaLIT-Bench scene over time aligned to emitter timelines" /></div>
             </div>
             <div data-scene="Ground truth and replays">
-              <div class="proj-media"><img src="../../assets/images/projects/dynalit/results/bench-passes.jpg" width="2423" height="790" alt="DynaLIT-Bench ground-truth passes and illumination replays" loading="lazy" /></div>
+              <div class="proj-media"><img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/results/bench-passes.jpg" width="2423" height="790" alt="DynaLIT-Bench ground-truth passes and illumination replays" /></div>
             </div>
           </div>
           <figcaption>
@@ -297,8 +298,9 @@
       <section id="results" class="reveal proj-band">
         <header class="proj-section-head">
           <span class="proj-eyebrow">04</span>
-          <h2>Results on Synthetic and Real Datasets</h2>
+          <h2>Results</h2>
         </header>
+        <h3 class="proj-subhead">Synthetic and Real Datasets</h3>
         <p>
           On DynaLIT-Bench, DynaLIT leads the reported albedo, normal, roughness, and metallic metrics, with a 5.70&nbsp;dB raw albedo PSNR gain over MVID.
           On held-out Hypersim trajectories, DynaLIT also achieves the highest raw/SI albedo PSNR and lowest reported normal error.
@@ -306,7 +308,7 @@
         </p>
 
         <div class="proj-table-card proj-breakout proj-dense">
-          <p class="proj-table-caption"><strong>Decomposition, lighting and temporal stability.</strong> Released models on 15 DynaLIT-Bench test scenes, Hypersim and IIW. Albedo is raw/SI PSNR (dB), and IIW is calibrated WHDR. Irrad. means irradiance. Albedo flicker and light leakage ideally equal zero. Bold/underline mark best/second.</p>
+          <p class="proj-table-caption"><strong>Decomposition, lighting and temporal stability.</strong> Released models on 15 DynaLIT-Bench test scenes, Hypersim and IIW. Albedo is raw/SI PSNR (dB), and IIW is calibrated WHDR. Irrad. means irradiance. Albedo flicker and light leakage ideally equal zero. For each metric, the best value is bold and the second-best is underlined, including ties.</p>
           <div class="proj-table-scroll">
             <table class="proj-table">
               <thead>
@@ -321,7 +323,7 @@
                 <tr><th scope="row">MVInverse</th><td>16.10</td><td>16.24</td><td>0.357</td><td class="is-second">0.270</td><td>&ndash;</td><td>&ndash;</td><td>1.11</td><td>15.5</td><td>19.30</td><td>20.52</td><td>&ndash;</td><td>3.45</td><td class="is-second">13.54</td></tr>
                 <tr><th scope="row">MVID</th><td class="is-second">17.38</td><td class="is-second">17.63</td><td>&ndash;</td><td>&ndash;</td><td>0.372</td><td>0.198</td><td>1.16</td><td>24.7</td><td class="is-second">22.74</td><td class="is-second">23.11</td><td>&ndash;</td><td class="is-second">1.65</td><td>13.95</td></tr>
                 <tr><th scope="row">LumiMotion</th><td>9.09</td><td>9.96</td><td>0.422</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>1.36</td><td>36.6</td><td>9.25</td><td>11.04</td><td>&ndash;</td><td>11.24</td><td>&ndash;</td></tr>
-                <tr class="is-ours"><th scope="row"><strong>DynaLIT (Ours)</strong></th><td class="is-best">23.08</td><td class="is-best">23.51</td><td class="is-best">0.104</td><td class="is-best">0.589</td><td class="is-best">0.119</td><td class="is-best">0.953</td><td class="is-best">0.79</td><td class="is-best">3.9</td><td class="is-best">23.97</td><td class="is-best">24.85</td><td class="is-best">0.145</td><td class="is-best">1.44</td><td class="is-best">12.86</td></tr>
+                <tr class="is-ours"><th scope="row"><strong>DynaLIT (ours)</strong></th><td class="is-best">23.08</td><td class="is-best">23.51</td><td class="is-best">0.104</td><td class="is-best">0.589</td><td class="is-best">0.119</td><td class="is-best">0.953</td><td class="is-best">0.79</td><td class="is-best">3.9</td><td class="is-best">23.97</td><td class="is-best">24.85</td><td class="is-best">0.145</td><td class="is-best">1.44</td><td class="is-best">12.86</td></tr>
               </tbody>
             </table>
           </div>
@@ -333,7 +335,7 @@
         </p>
         <figure class="paper-figure wide-figure">
           <div class="proj-media">
-            <img src="../../assets/images/projects/dynalit/results/decomposition.jpg" width="2758" height="1635" alt="Held-out scene decomposition on DynaLIT-Bench and Hypersim against MVInverse, MVID, DiffusionRenderer and V-RGBX" loading="lazy" />
+            <img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/results/decomposition.jpg" width="2758" height="1635" alt="Held-out scene decomposition on DynaLIT-Bench and Hypersim against MVInverse, MVID, DiffusionRenderer and V-RGBX" />
           </div>
           <figcaption>
             <strong>Held-out scene decomposition.</strong> DynaLIT closely matches ground-truth albedo chromaticity and surface normals on DynaLIT-Bench (top) and Hypersim (bottom). Matched purple insets highlight albedo and normal details. N/A denotes unavailable or unscored outputs.
@@ -350,7 +352,7 @@
             </p>
           </div>
           <div class="proj-table-card is-compact">
-            <p class="proj-table-caption"><strong>Normal accuracy and temporal consistency.</strong> M&theta;E denotes per-frame mean angular error for normals, and Temp. is temporal change angle error (&deg;, &darr;). Dashes mark unavailable outputs.</p>
+            <p class="proj-table-caption"><strong>Normal accuracy and temporal consistency.</strong> M&theta;E denotes per-frame mean angular error for normals, and Temp. is temporal change angle error (&deg;, &darr;). Dashes mark unavailable outputs. For each metric, the best value is bold and the second-best is underlined, including ties.</p>
             <div class="proj-table-scroll">
               <table class="proj-table">
                 <thead>
@@ -364,7 +366,7 @@
                   <tr><th scope="row">MVInverse</th><td class="is-second">8.72</td><td>3.70</td><td class="is-second">5.62</td><td class="is-second">5.28</td><td>16.10</td><td class="is-second">14.14</td></tr>
                   <tr><th scope="row">StableNormal</th><td>8.78</td><td>4.65</td><td>9.71</td><td>6.41</td><td>16.21</td><td>14.40</td></tr>
                   <tr><th scope="row">NormalCrafter</th><td>9.01</td><td>3.72</td><td>11.05</td><td>7.73</td><td class="is-best">14.77</td><td>14.40</td></tr>
-                  <tr class="is-ours"><th scope="row"><strong>DynaLIT (Ours)</strong></th><td class="is-best">4.59</td><td class="is-best">3.21</td><td class="is-best">5.10</td><td class="is-best">4.48</td><td class="is-second">15.44</td><td class="is-best">14.02</td></tr>
+                  <tr class="is-ours"><th scope="row"><strong>DynaLIT (ours)</strong></th><td class="is-best">4.59</td><td class="is-best">3.21</td><td class="is-best">5.10</td><td class="is-best">4.48</td><td class="is-second">15.44</td><td class="is-best">14.02</td></tr>
                 </tbody>
               </table>
             </div>
@@ -376,7 +378,7 @@
         </p>
         <figure class="paper-figure wide-figure">
           <div class="proj-media">
-            <img src="../../assets/images/projects/dynalit/results/real-albedo.jpg" width="1309" height="597" alt="Real scene albedo on IIW and Neural 3D Video against MVInverse, MVID and V-RGBX" loading="lazy" />
+            <img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/results/real-albedo.jpg" width="1309" height="597" alt="Real scene albedo on IIW and Neural 3D Video against MVInverse, MVID and V-RGBX" />
           </div>
           <figcaption>
             <strong>Real scene albedo.</strong> Top shows IIW 99972 (bed textile). Bottom shows the dynamic Neural 3D Video coffee martini sequence (hands/glass). Neither has dense albedo ground truth.
@@ -403,7 +405,7 @@
           </div>
           <figure class="paper-figure">
             <div class="proj-media">
-              <img src="../../assets/images/projects/dynalit/results/temporal.jpg" width="1320" height="1030" alt="Albedo consistency across viewpoint change on Hypersim and a torch switching off in Dining room E" loading="lazy" />
+              <img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/results/temporal.jpg" width="1320" height="1030" alt="Albedo consistency across viewpoint change on Hypersim and a torch switching off in Dining room E" />
             </div>
             <figcaption>
               <strong>Albedo consistency.</strong> The upper rows show Hypersim <code>ai_006_001</code> under viewpoint change and static lighting. The lower rows show Dining room E as a torch switches off. Insets match across methods at each time.
@@ -415,8 +417,9 @@
       <section id="ablation" class="reveal proj-band">
         <header class="proj-section-head">
           <span class="proj-eyebrow">06</span>
-          <h2>Component Ablations and Efficiency</h2>
+          <h2>Ablation Study</h2>
         </header>
+        <h3 class="proj-subhead">Component Ablations and Efficiency</h3>
         <div class="proj-split is-table-heavy">
           <div>
             <p>
@@ -431,14 +434,14 @@
             </p>
           </div>
           <div class="proj-table-card is-compact">
-            <p class="proj-table-caption"><strong>Model components and training ablation.</strong> Absolute raw albedo PSNR on 15 DynaLIT-Bench test scenes and 24 Hypersim test trajectories. Retrains use the full schedule.</p>
+            <p class="proj-table-caption"><strong>Model components and training ablation.</strong> Absolute raw albedo PSNR on 15 DynaLIT-Bench test scenes and 24 Hypersim test trajectories. Retrains use the full schedule. For each metric, the best value is bold and the second-best is underlined, including ties.</p>
             <div class="proj-table-scroll">
               <table class="proj-table">
                 <thead>
                   <tr><th scope="col">Variant</th><th>Hypersim<br />PSNR (dB)&thinsp;&uarr;</th><th>Test albedo<br />PSNR (dB)&thinsp;&uarr;</th><th>Flicker<br />(%)&thinsp;&darr;</th><th>Leakage<br />(%)&thinsp;&darr;</th></tr>
                 </thead>
                 <tbody>
-                  <tr class="is-ours"><th scope="row"><strong>DynaLIT (full model)</strong></th><td class="is-best">23.97</td><td class="is-best">23.08</td><td class="is-best">0.79</td><td class="is-best">3.9</td></tr>
+                  <tr class="is-ours"><th scope="row"><strong>Full DynaLIT (ours)</strong></th><td class="is-best">23.97</td><td class="is-best">23.08</td><td class="is-best">0.79</td><td class="is-best">3.9</td></tr>
                   <tr><th scope="row" class="proj-group-label" colspan="5">Inference-time controls</th></tr>
                   <tr><th scope="row">Memory state zeroed</th><td>22.91</td><td>22.05</td><td>1.17</td><td>13.3</td></tr>
                   <tr><th scope="row">RGB-detail branch off</th><td>21.95</td><td>20.94</td><td>1.12</td><td>11.5</td></tr>
@@ -448,10 +451,10 @@
                   <tr><th scope="row" class="proj-group-label" colspan="5">Retrained losses</th></tr>
                   <tr><th scope="row">No temporal/view losses</th><td>23.41</td><td>22.64</td><td>1.04</td><td>7.5</td></tr>
                   <tr><th scope="row">No rendering loss</th><td>23.09</td><td>22.17</td><td>0.84</td><td>4.3</td></tr>
-                  <tr><th scope="row">No replay-invariance loss</th><td>22.63</td><td>20.30</td><td>0.81</td><td>6.0</td></tr>
+                  <tr><th scope="row">No replay-invariance loss</th><td>22.63</td><td>20.30</td><td class="is-second">0.81</td><td>6.0</td></tr>
                   <tr><th scope="row" class="proj-group-label" colspan="5">Retrained training</th></tr>
-                  <tr><th scope="row">No Hypersim mixing</th><td>23.90</td><td>23.05</td><td>0.79</td><td>3.9</td></tr>
-                  <tr><th scope="row">No Hypersim pretraining</th><td>23.51</td><td>22.70</td><td>0.87</td><td>4.2</td></tr>
+                  <tr><th scope="row">No Hypersim mixing</th><td class="is-second">23.90</td><td class="is-second">23.05</td><td class="is-best">0.79</td><td class="is-best">3.9</td></tr>
+                  <tr><th scope="row">No Hypersim pretraining</th><td>23.51</td><td>22.70</td><td>0.87</td><td class="is-second">4.2</td></tr>
                   <tr><th scope="row">No token augmentation</th><td>22.89</td><td>21.66</td><td>0.88</td><td>5.1</td></tr>
                 </tbody>
               </table>
@@ -473,7 +476,7 @@
         </p>
         <figure class="paper-figure wide-figure">
           <div class="proj-media">
-            <img src="../../assets/images/projects/dynalit/results/editing.jpg" width="1309" height="597" alt="Material editing, light insertion and object insertion on a real ScanNet++ scene and a synthetic DynaLIT-Bench scene" loading="lazy" />
+            <img decoding="async" loading="lazy" src="../../assets/images/projects/dynalit/results/editing.jpg" width="1309" height="597" alt="Material editing, light insertion and object insertion on a real ScanNet++ scene and a synthetic DynaLIT-Bench scene" />
           </div>
           <figcaption>
             <strong>Editing and insertion.</strong> The upper row shows a real ScanNet++ scene and the lower row a synthetic DynaLIT-Bench scene. Insets enlarge inserted objects.
@@ -488,15 +491,15 @@
         </header>
         <div class="proj-highlights">
           <article>
-            <h3>Illumination representation</h3>
+            <h3>Illumination Representation</h3>
             <p>The pixel-wise lighting field summarizes visibility, interreflections and multiple emitters without forming a native 3D representation. However, DynaLIT largely separates material properties from these lighting effects, enabling their reuse under new illumination.</p>
           </article>
           <article>
-            <h3>Motion alignment</h3>
+            <h3>Motion Alignment</h3>
             <p>Spatial memory is not motion-aligned and can mix moving surfaces. Its luminance-based retention can respond to camera exposure and bright moving objects.</p>
           </article>
           <article>
-            <h3>Evaluation and runtime</h3>
+            <h3>Evaluation and Runtime</h3>
             <p>Real footage lacks material ground truth, limiting quantitative assessment of material stability. Single images lack temporal context, which can degrade material-lighting separation under unfamiliar illumination. Inference does not yet achieve real-time performance.</p>
           </article>
         </div>
@@ -514,8 +517,8 @@
           This work has been supported by the Deutsche Forschungsgemeinschaft (DFG) &ndash; EXC number 2064/1 &ndash; Project number 390727645 and SFB 1233, TP 2, Project number 276693517, and by the International Max Planck Research School for Intelligent Systems (IMPRS-IS).
         </p>
         <div class="proj-logos">
-          <a href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener"><img src="../../assets/images/logos/uni-tuebingen.png" alt="University of T&uuml;bingen" /></a>
-          <a href="https://imprs.is.mpg.de/" target="_blank" rel="noopener"><img src="../../assets/images/logos/imprs-is.png" alt="International Max Planck Research School for Intelligent Systems (IMPRS-IS)" /></a>
+          <a href="https://uni-tuebingen.de/en/" target="_blank" rel="noopener"><img decoding="async" loading="lazy" src="../../assets/images/logos/uni-tuebingen.png" alt="University of T&uuml;bingen" /></a>
+          <a href="https://imprs.is.mpg.de/" target="_blank" rel="noopener"><img decoding="async" loading="lazy" src="../../assets/images/logos/imprs-is.png" alt="International Max Planck Research School for Intelligent Systems (IMPRS-IS)" /></a>
         </div>
       </section>
     </main>
@@ -524,7 +527,7 @@
         &copy; 2026 Mohamed Shawky Sabae
       </div>
     </footer>
-    <script src="../../assets/js/project-pages.js?v=20260616-figure-pass" defer></script>
+    <script src="../../assets/js/project-pages.js?v=20261217-focus" defer></script>
     <script src="../../assets/js/project.js?v=20261127c" defer></script>
   </body>
 </html>
